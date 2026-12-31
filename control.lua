@@ -203,56 +203,56 @@ script.on_event('transfer-to-destination', function(event)
   -- valid objects?
 
   if source == nil then
-    dflying_text(player, "Source not valid (nil)", event.cursor_position)
+    dflying_text(player, {"inventory-mover-messages.source-missing"}, event.cursor_position)
     return
   end
 
   if not source.valid then
-    dflying_text(player, "Source not valid", event.cursor_position)
+    dflying_text(player, {"inventory-mover-messages.source-invalid"}, event.cursor_position)
     return
   end
 
   if destination == nil then
-    dflying_text(player, "Destination not valid (nil)", event.cursor_position)
+    dflying_text(player, {"inventory-mover-messages.destination-missing"}, event.cursor_position)
     return
   end
 
   if not destination.valid then
-    dflying_text(player, "Destination not valid", event.cursor_position)
+    dflying_text(player, {"inventory-mover-messages.destination-invalid"}, event.cursor_position)
     return
   end
 
   if player.physical_surface ~= source.surface then
-    eflying_text(player, "Source not on same surface as player", destination.position)
+    eflying_text(player, {"inventory-mover-messages.source-other-surface"}, destination.position)
     return
   elseif player.physical_surface ~= destination.surface then
-    eflying_text(player, "Destination not on same surface as player", destination.position)
+    eflying_text(player, {"inventory-mover-messages.destination-other-surface"}, destination.position)
     return
   elseif source.surface ~= destination.surface then
-    eflying_text(player, "Source and Destination not on the same surface ... How did you get this error message??",
+    eflying_text(player, {"inventory-mover-messages.different-surfaces"},
       destination.position)
     return
   end
 
   if (not player.can_reach_entity(source) and not player.can_reach_entity(destination)) then
-    eflying_text(player, "Cannot reach source and destination", destination.position)
+    eflying_text(player, {"inventory-mover-messages.both-out-of-reach"}, destination.position)
     return
   elseif not player.can_reach_entity(source) then
-    eflying_text(player, "Cannot reach source", destination.position)
+    eflying_text(player, {"inventory-mover-messages.source-out-of-reach"}, destination.position)
     return
   elseif not player.can_reach_entity(destination) then
-    eflying_text(player, "Cannot reach destination", destination.position)
+    eflying_text(player, {"inventory-mover-messages.destination-out-of-reach"}, destination.position)
     return
   end
 
   -- do we have permission to access it?
   if not check_accessible(player, source) then
-    eflying_text(player, "Source not accessible", destination.position)
+    eflying_text(player, {"inventory-mover-messages.source-inaccessible"}, destination.position)
     return
   end
 
   if not check_accessible(player, destination) then
-    eflying_text(player, "Destination not accessible", destination.position)
+    eflying_text(player, {"inventory-mover-messages.destination-inaccessible"}, destination.position)
     return
   end
 
@@ -265,17 +265,17 @@ script.on_event('transfer-to-destination', function(event)
   --dflying_text(player, sMsg, source.position)
 
   if dInv == nil or not dInv.valid then
-    dflying_text(player, "Destination inventory not supported or invalid", event.cursor_position)
+    dflying_text(player, {"inventory-mover-messages.destination-inventory-invalid"}, event.cursor_position)
     return
   end
 
   if sInv == nil or not sInv.valid then
-    dflying_text(player, "Source inventory not supported or invalid", event.cursor_position)
+    dflying_text(player, {"inventory-mover-messages.source-inventory-invalid"}, event.cursor_position)
     return
   end
 
   if sInv.is_empty() then
-    eflying_text(player, "Source is empty", destination.position)
+    eflying_text(player, {"inventory-mover-messages.source-empty"}, destination.position)
     return
   end
 
@@ -304,7 +304,7 @@ script.on_event('transfer-to-destination', function(event)
   end
 
   if not didInsert then
-    eflying_text(player, "Destination is full", destination.position)
+    eflying_text(player, {"inventory-mover-messages.destination-full"}, destination.position)
   else -- inserted
     player.play_sound { path = 'utility/inventory_move' }
   end
